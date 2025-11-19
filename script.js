@@ -2,8 +2,28 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // ===================================
-  // GLOBAL UTILITY
+  // GLOBAL UTILITY & ELEMENTS
   // ===================================
+  const sfxNgeselin = document.getElementById("sfxNgeselin");
+  const btnKlikCepat = document.getElementById("btnKlikCepat");
+  const timerDisplay = document.getElementById("timer");
+  const fase1Message = document.getElementById("fase1Message");
+  const sisaKesempatan = document.getElementById("sisaKesempatan");
+  const btnBergerak = document.getElementById("btnBergerak");
+  const fase2Area = document.querySelector(".fase2-area");
+  const klikCounter = document.getElementById("klikCounter");
+  const inputVerifikasi = document.getElementById("inputVerifikasi");
+  const btnVerifikasiInput = document.getElementById("btnVerifikasiInput");
+  const fase3Message = document.getElementById("fase3Message");
+  const btnAmbilHadiah = document.getElementById("btnAmbilHadiah");
+  const theReveal = document.getElementById("theReveal");
+
+  let timerInterval;
+  let kesempatan = 3;
+  const targetTime = 1.0;
+  const waktuMulai = 3.0;
+  let klikTarget = 3;
+
   function gantiFase(faseLamaId, faseBaruId) {
     // Membersihkan semua efek global yang mungkin aktif
     document.body.classList.remove("flicker-active", "distort-active");
@@ -13,11 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(faseLamaId).classList.remove("aktif");
     document.getElementById(faseLamaId).classList.add("tersembunyi");
 
-    // Menghentikan audio jika ada
-    const sfx = document.getElementById("sfxNgeselin");
-    if (sfx) {
-      sfx.pause();
-      sfx.currentTime = 0;
+    // Menghentikan audio
+    if (sfxNgeselin) {
+      sfxNgeselin.pause();
+      sfxNgeselin.currentTime = 0;
+      sfxNgeselin.muted = true; // Pastikan mute saat transisi
     }
 
     // Menampilkan fase baru
@@ -31,19 +51,21 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnMulaiChallenge").addEventListener("click", () => {
     gantiFase("fase0", "fase1");
     mulaiFase1();
+
+    // FIX AUDIO: Mencoba memutar audio secara MUTED saat interaksi pertama
+    // Ini memberi izin kepada browser untuk memutar audio nanti di Fase 4.
+    if (sfxNgeselin) {
+      sfxNgeselin.muted = true;
+      sfxNgeselin.loop = true;
+      sfxNgeselin
+        .play()
+        .catch((e) => console.log("Audio diizinkan, sedang di-mute."));
+    }
   });
 
   // ===================================
   // FASE 1: UJI KECEPATAN (THE HOOK)
   // ===================================
-  const btnKlikCepat = document.getElementById("btnKlikCepat");
-  const timerDisplay = document.getElementById("timer");
-  const fase1Message = document.getElementById("fase1Message");
-  const sisaKesempatan = document.getElementById("sisaKesempatan");
-  let timerInterval;
-  let kesempatan = 3;
-  const targetTime = 1.0;
-  const waktuMulai = 3.0;
 
   function resetTimer() {
     clearInterval(timerInterval);
@@ -69,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     kesempatan--;
     sisaKesempatan.textContent = kesempatan;
     if (kesempatan <= 0) {
-      // Lolos secara paksa setelah 3x gagal
+      // Lolos secara paksa setelah 3x gagal (strategi sebenarnya)
       fase1Message.textContent =
         "Anda Lulus Tes Dasar! Sekarang, selesaikan Ujian Ketangkasan. (Meskipun Anda Gagal, Kami Tetap Menganggap Anda Berani!)";
       btnKlikCepat.disabled = true;
@@ -114,20 +136,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===================================
   // FASE 2: TOMBOL BERGERAK (THE FRUSTRATION)
   // ===================================
-  const btnBergerak = document.getElementById("btnBergerak");
-  const fase2Area = document.querySelector(".fase2-area");
-  const klikCounter = document.getElementById("klikCounter");
-  let klikTarget = 3;
 
   function gerakkanTombol() {
     const areaRect = fase2Area.getBoundingClientRect();
     const btnRect = btnBergerak.getBoundingClientRect();
 
-    // Batas pergerakan agar tombol tetap di dalam area
     const maxX = areaRect.width - btnRect.width;
     const maxY = areaRect.height - btnRect.height;
 
-    // Posisi acak (dibatasi 10% dari tepi agar tidak terlalu ekstrem)
     const randomX = Math.random() * (maxX * 0.8) + maxX * 0.1;
     const randomY = Math.random() * (maxY * 0.8) + maxY * 0.1;
 
@@ -142,7 +158,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cursorX = e.clientX - areaRect.left;
     const cursorY = e.clientY - areaRect.top;
 
-    // Posisi pusat tombol relatif terhadap area
     const btnCenterX =
       parseFloat(btnBergerak.style.left.replace("px", "")) + btnRect.width / 2;
     const btnCenterY =
@@ -152,10 +167,10 @@ document.addEventListener("DOMContentLoaded", () => {
       Math.pow(cursorX - btnCenterX, 2) + Math.pow(cursorY - btnCenterY, 2)
     );
 
-    const radiusNgeselin = 100; // Jarak dalam pixel tombol mulai menghindar
+    const radiusNgeselin = 100;
 
     if (jarak < radiusNgeselin) {
-      gerakkanTombol(); // Panggil fungsi gerak
+      gerakkanTombol();
     }
   }
 
@@ -190,9 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===================================
   // FASE 3: SCROLL TERBALIK & INPUT ACAK
   // ===================================
-  const inputVerifikasi = document.getElementById("inputVerifikasi");
-  const btnVerifikasiInput = document.getElementById("btnVerifikasiInput");
-  const fase3Message = document.getElementById("fase3Message");
 
   // Menggunakan passive: false agar preventDefault bekerja
   const handleScrollTerbalik = (e) => {
@@ -215,8 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         inputVerifikasi.value += randomChar;
         fase3Message.textContent = "STOP! Karakter acak terdeteksi! 👻";
       } else {
-        // Biarkan karakter yang diketik masuk (jika tidak di-preventDefault)
-        // Karena kita sudah preventDefault di atas, kita harus menambahkannya secara manual
+        // Biarkan karakter yang diketik masuk
         inputVerifikasi.value += e.key;
         fase3Message.textContent = "Berhasil masuk! Ketik terus...";
       }
@@ -252,7 +263,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Setelah 5 detik, aktifkan input
     setTimeout(() => {
-      fase3Message.textContent = "Input Aktif.";
+      fase3Message.textContent =
+        "Input Aktif. Masukkan kode 87Q4K dengan tepat. (Trik: Coba Copy-Paste!)";
       inputVerifikasi.disabled = false;
       btnVerifikasiInput.disabled = false;
       inputVerifikasi.focus();
@@ -263,9 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===================================
   // FASE 4: DISTORSI & SUARA (THE PAYOFF)
   // ===================================
-  const sfxNgeselin = document.getElementById("sfxNgeselin");
-  const btnAmbilHadiah = document.getElementById("btnAmbilHadiah");
-  const theReveal = document.getElementById("theReveal");
 
   btnAmbilHadiah.addEventListener("click", () => {
     // Jebakan: Tombol tidak berfungsi, hanya menampilkan pesan error palsu
@@ -280,7 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "hidden"; // Kunci scroll
 
     // Mengaktifkan suara mengganggu
-    if (sfxNgeselin.src) {
+    if (sfxNgeselin) {
+      sfxNgeselin.muted = false; // BATALKAN MUTE!
       sfxNgeselin.volume = 0.5;
       sfxNgeselin.play().catch((e) => console.error("Gagal memutar audio:", e));
     }
@@ -290,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Bersihkan semua efek
       document.body.classList.remove("distort-active");
       document.body.style.overflow = "auto";
-      if (sfxNgeselin.src) sfxNgeselin.pause();
+      if (sfxNgeselin) sfxNgeselin.pause();
 
       // Sembunyikan konten ngeselin, tampilkan reveal
       document.getElementById("finalHeader").style.display = "none";
