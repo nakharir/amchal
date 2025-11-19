@@ -1,0 +1,208 @@
+/* style.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap"); /* Font yang ceria tapi agak 'receh' */
+
+/* Styling Umum */
+body {
+  font-family: "Comic Neue", cursive;
+  background: linear-gradient(
+    135deg,
+    #ff9a8f 0%,
+    #ffc07f 100%
+  ); /* Gradien pink-orange yang sangat cerah */
+  color: #4b0082; /* Teks ungu tua */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 0.5s;
+  perspective: 1000px; /* Diperlukan untuk efek 3D di Fase 4 */
+}
+
+/* Penataan Kontainer Fase */
+.fase {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 30px; /* Sangat bulat, tampak lucu */
+  box-shadow: 0 10px 40px rgba(255, 100, 0, 0.7); /* Shadow cerah oranye */
+  border: 5px solid #ff69b4; /* Border pink cerah */
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s ease;
+}
+
+.tersembunyi {
+  display: none !important;
+}
+
+.aktif {
+  display: flex !important;
+}
+
+h1,
+h2 {
+  color: #ff69b4; /* Warna header pink cerah */
+  font-weight: 700;
+  text-shadow: 2px 2px #fff; /* Shadow putih agar terlihat menonjol */
+  margin-bottom: 25px;
+}
+
+/* Tombol dan Input */
+button {
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  padding: 18px 40px;
+  margin: 20px 0;
+  border-radius: 50px;
+  font-size: 1.3em;
+  font-weight: 700;
+  background-color: #00bfff; /* Biru langit cerah */
+  color: white;
+  text-transform: uppercase;
+  box-shadow: 0 5px #008ecc; /* Shadow tombol 3D */
+  letter-spacing: 2px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #008ecc;
+  transform: translateY(2px); /* Efek tombol tertekan */
+  box-shadow: 0 3px #008ecc;
+}
+
+.timer-display {
+  font-size: 3em;
+  font-weight: 700;
+  color: #ff4500;
+  padding: 10px;
+  border: 5px dashed #ff4500; /* Border garis putus-putus lucu */
+  border-radius: 15px;
+  margin: 25px 0;
+  display: inline-block;
+}
+
+.message {
+  font-weight: bold;
+  margin-top: 15px;
+  color: #4b0082;
+}
+
+.peringatan {
+  color: #e63946;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+/* === FASE 2: Styling Tombol Bergerak === */
+.fase2-area {
+  position: relative;
+  width: 100%;
+  height: 300px; /* Area yang lebih besar */
+  border: 5px dotted #ff00ff; /* Border yang mencolok */
+  background: #fffafa;
+  margin-top: 20px;
+}
+
+#btnBergerak {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ff00ff; /* Magenta neon */
+  color: yellow;
+  border: 3px solid #fff;
+  width: 100px; /* Sedikit lebih besar */
+  height: 40px;
+  font-size: 1em;
+  font-weight: 700;
+  border-radius: 5px;
+  transition: none; /* Kunci agar perpindahan mendadak */
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+/* === FASE 3: Kekesalan Visual dan Scroll Terbalik === */
+.scroll-box {
+  height: 200px;
+  overflow-y: scroll;
+  padding: 15px;
+  border: 3px solid #ff69b4;
+  background: #fff5ee;
+  width: 100%;
+  text-align: left;
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+/* Efek Flicker (Akan diaktifkan oleh JS) */
+.flicker-active {
+  animation: flicker 0.1s infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    background-color: #ffe4e1; /* Pink pucat */
+    color: #00008b; /* Biru gelap */
+  }
+  to {
+    background-color: #00ff00; /* Hijau neon */
+    color: #ff0000; /* Merah terang */
+  }
+}
+
+/* === FASE 4: Puncak Kekesalan (Distorsi) === */
+.distort-active {
+  /* Membalik dan mendistorsi seluruh body */
+  transform: rotate(180deg) scaleX(-1);
+  filter: hue-rotate(90deg) blur(3px); /* Tambah hue-rotate untuk warna acak */
+  transition: transform 0.5s, filter 0.5s;
+  animation: shake 0.2s infinite; /* Efek getar ngeselin */
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  100% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+}
+
+#theReveal {
+  margin-top: 50px;
+  padding: 30px;
+  background: #ffff00; /* Kuning cerah */
+  border: 5px solid #ff0000;
+  border-radius: 20px;
+  animation: zoomIn 0.5s;
+  z-index: 100;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

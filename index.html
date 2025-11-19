@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmChallenge: Ujian Paling Ngeselin!</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="fase0" class="fase aktif">
+      <h1>Selamat Datang di AmChallenge! 👑</h1>
+      <p>
+        Apakah Anda siap menguji **Ketangkasan, Kesabaran, dan Kecerdasan**
+        Anda? Jika Anda berhasil menyelesaikan keempat Tes kami, Anda akan
+        mendapatkan hadiah **Eksklusif** di akhir!
+      </p>
+      <p class="peringatan">
+        Peringatan: Tes ini sangat sulit dan dirancang untuk membuat Anda
+        menyerah. *Gamer* sejati tidak pernah *quit*!
+      </p>
+      <button id="btnMulaiChallenge" class="btn-primary">
+        MULAI CHALLENGE SEKARANG!
+      </button>
+    </div>
+
+    <div id="fase1" class="fase tersembunyi">
+      <h2>Tes 1: Uji Kecerdasan Cepat ⏱️</h2>
+      <p>
+        Tekan tombol di bawah ini **setepat mungkin** saat penghitung mencapai
+        <span id="targetTime">1.00</span> detik. Anda punya 3 kali kesempatan.
+      </p>
+      <div class="timer-display">
+        Waktu Tersisa: <span id="timer">3.00</span> detik
+      </div>
+      <button id="btnKlikCepat" class="btn-primary">
+        KLIK SINI SEBELUM WAKTUNYA HABIS!
+      </button>
+      <p id="fase1Message" class="message"></p>
+      <p>Sisa Kesempatan: <span id="sisaKesempatan">3</span></p>
+    </div>
+
+    <div id="fase2" class="fase tersembunyi">
+      <h2>Tes 2: Ujian Ketangkasan Jari 🕹️</h2>
+      <p>
+        Tugas Anda sederhana: **Klik tombol kecil ini 3 kali**. Jangan sampai
+        lolos dari jangkauan Anda!
+      </p>
+      <div class="fase2-area">
+        <button id="btnBergerak" class="btn-kecil">
+          TARGET (<span id="klikCounter">3</span>)
+        </button>
+      </div>
+      <p id="fase2Message" class="message"></p>
+    </div>
+
+    <div id="fase3" class="fase tersembunyi">
+      <h2>Tes 3: Kalibrasi Arah & Verifikasi Input 😵‍💫</h2>
+      <p>
+        Kami ragu Anda tidak menggunakan *cheat*. Silakan selesaikan kalibrasi
+        *scroll* dan input untuk verifikasi.
+      </p>
+      <div id="scrollContent" class="scroll-box">
+        <p>
+          <strong>Instruksi:</strong> Gulir ke bawah hingga Anda melihat kode
+          verifikasi. Ingat! Mungkin ada gangguan visual.
+        </p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p>...</p>
+        <p style="text-align: center; font-size: 1.5em; margin-top: 50px">
+          Kode Verifikasi: <strong>87Q4K</strong>
+        </p>
+      </div>
+      <input
+        type="text"
+        id="inputVerifikasi"
+        placeholder="Masukkan kode verifikasi"
+        disabled
+      />
+      <button id="btnVerifikasiInput" disabled class="btn-primary">
+        VERIFIKASI
+      </button>
+      <p id="fase3Message" class="message"></p>
+    </div>
+
+    <div id="fase4" class="fase tersembunyi">
+      <audio id="sfxNgeselin" loop>
+        <source
+          src="assets/siren-alarm-artificial-sound.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+
+      <h2 id="finalHeader">MENGAMBIL HADIAH... TUNGGU! 🎁</h2>
+      <p id="finalMessage">
+        Hadiah Anda sedang dimuat. Harap jangan tutup *browser* Anda! (Kami
+        sangat serius 😉)
+      </p>
+      <button id="btnAmbilHadiah" class="btn-primary">
+        AMBIL HADIAH SEKARANG
+      </button>
+
+      <div id="theReveal" class="tersembunyi">
+        <h1>PERHATIAN! 🚨</h1>
+        <p style="font-size: 2em; color: red">
+          ANDA BARU SAJA LULUS UJIAN KESABARAN & KEGABUTAN! SELAMAT TELAH
+          TERJEBAK DI WEB ISENG. 😂
+        </p>
+        <p style="font-size: 1.5em">
+          Makanya, jangan mudah tergoda hadiah *online*! ❤️ Dibuat oleh teman
+          iseng Anda.
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
